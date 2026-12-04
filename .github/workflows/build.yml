@@ -1,0 +1,68 @@
+name: AAB uret
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: twa
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Bubblewrap kur
+        run: npm install -g @bubblewrap/cli@1.28.1
+
+      - name: Ayar dosyasi
+        run: |
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
+      - name: Imza anahtarini ac
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::KEYSTORE_B64 secret yok"; exit 1; fi
+          echo "$KEYSTORE_B64" | tr -d ' \n\r' | base64 -d > signing.keystore
+          ls -l signing.keystore
+
+      - name: Projeyi olustur
+        run: bubblewrap update --skipVersionUpgrade
+
+      - name: Derle
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
+        run: bubblewrap build
+
+      - name: BILLING izni kontrolu
+        run: |
+          mkdir -p check && unzip -o -q app-release-bundle.aab -d check
+          if strings check/base/manifest/AndroidManifest.xml | grep -q "com.android.vending.BILLING"; then
+            echo "BILLING izni var"
+          else
+            echo "::error::BILLING izni yok"; exit 1
+          fi
+
+      - name: Anahtari sil
+        if: always()
+        run: rm -f signing.keystore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medeniyetler-aab
+          path: twa/app-release-bundle.aab
