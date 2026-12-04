@@ -1,0 +1,45 @@
+{
+  "packageId": "com.ibabatgames.medeniyetler",
+  "host": "therevenanttt7-web.github.io",
+  "name": "Medeniyetler",
+  "launcherName": "Medeniyetler",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#26244F",
+  "themeColorDark": "#26244F",
+  "navigationColor": "#26244F",
+  "navigationColorDark": "#26244F",
+  "navigationDividerColor": "#26244F",
+  "navigationDividerColorDark": "#26244F",
+  "backgroundColor": "#1B1A3D",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://therevenanttt7-web.github.io/icon-512.png",
+  "maskableIconUrl": "https://therevenanttt7-web.github.io/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./signing.keystore",
+    "alias": "medeniyetler"
+  },
+  "appVersion": "1.1.0",
+  "appVersionCode": 20,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://therevenanttt7-web.github.io/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://therevenanttt7-web.github.io/",
+  "minSdkVersion": 24,
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}
