@@ -30,6 +30,8 @@ jobs:
           SDKMGR="$SDK/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
           "$SDKMGR" "platform-tools" "build-tools;36.1.0" "platforms;android-36" > /dev/null
+          ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
+          ls -l "$SDK/tools/bin/sdkmanager"
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
