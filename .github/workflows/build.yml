@@ -17,8 +17,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -26,10 +24,14 @@ jobs:
       - name: Bubblewrap kur
         run: npm install -g @bubblewrap/cli@1.28.1
 
-      - name: Ayar dosyasi
+      - name: Android araclari
         run: |
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          SDKMGR="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "build-tools;36.1.0" "platforms;android-36" > /dev/null
           mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
 
       - name: Imza anahtarini ac
